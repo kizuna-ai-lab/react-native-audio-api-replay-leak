@@ -13,6 +13,8 @@ npm run android   # release build: expo run:android --variant release
 npm run ios       # release build: expo run:ios --configuration Release
 ```
 
+If the Android release build stops at R8 with `OutOfMemoryError: Metaspace`, give Gradle more memory, for example `org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g` in `android/gradle.properties`.
+
 ## Measure (Android)
 
 1. Start the app and wait a few seconds.
@@ -22,4 +24,4 @@ npm run ios       # release build: expo run:ios --configuration Release
 
 Expected: the native heap stays about the same, because only one file is playing at any time.
 
-Actual: the native heap grows by about 4 MB for each play to the end, so by about 120 MB after 30 plays. It does not go back down.
+Actual: the native heap grows by about 3 to 4 MB for each play to the end and does not go back down. On an Android emulator (release build) it went from 19.4 MB to 110.3 MB after 30 plays (TOTAL PSS 60.9 MB to 149.5 MB). A garbage collection during the run can take some of it back, but the growth continues.
